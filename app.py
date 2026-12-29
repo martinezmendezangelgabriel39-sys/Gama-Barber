@@ -57,7 +57,6 @@ small{color:#bbb}.slot{display:inline-block;padding:8px;margin:3px;border-radius
 a{display:inline-block;margin:8px 0}.service{padding:8px 0}
 </style><main><h1>✂ GAMA BARBER</h1>
 {% if msg %}<section>{{msg}}</section>{% endif %}
-{% block body %}{% endblock %}</main></html>
 """
 
 HOME = BASE + """
@@ -82,6 +81,7 @@ HOME = BASE + """
 <section><h2>Consultar mi cita</h2><form action="/estado"><input name="folio" placeholder="Escribe tu folio" required><button>Consultar</button></form></section>
 <a href="/admin">Administración</a>
 {% endblock %}
+</main></body></html>
 """
 
 def availability(day):
@@ -147,6 +147,7 @@ LOGIN = BASE + """
 {% block body %}<section><h2>Acceso administrador</h2>
 <form method="post"><input type="password" name="password" placeholder="Contraseña de administrador" required><button>Entrar</button></form>
 </section><a href="/">Inicio</a>{% endblock %}
+</main></body></html>
 """
 
 ADMIN = BASE + """
@@ -166,6 +167,7 @@ ADMIN = BASE + """
 {% for b in blocks %}<p>{{b.fecha}} {% if b.hora %}{{b.hora[:5]}}{% else %}Todo el día{% endif %}</p>{% else %}<p>No hay bloqueos.</p>{% endfor %}
 </section><form method="post"><button name="action" value="logout">Cerrar sesión</button></form><a href="/">Inicio</a>
 {% endblock %}
+</main></body></html>
 """
 
 @app.route("/admin", methods=["GET", "POST"])
